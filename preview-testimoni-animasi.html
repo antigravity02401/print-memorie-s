@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Preview Animasi Testimoni | Print Memorie's</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold:       #c9a84c;
+      --gold-light: #e8c96d;
+      --gold-glow:  rgba(201,168,76,0.4);
+      --dark-1:     #080808;
+      --dark-2:     #111111;
+      --dark-3:     #1a1a1a;
+      --dark-4:     #222222;
+      --rose:       #c17b8a;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--dark-1);color:#fff;overflow-x:hidden}
+
+    /* ── PAGE NAV ── */
+    .page-nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(8,8,8,.95);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(201,168,76,.2);
+      padding:.8rem 2rem;
+      display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+    }
+    .page-nav span{color:var(--gold);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+    .nav-btn{
+      padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(201,168,76,.4);
+      color:var(--gold);font-size:.78rem;cursor:pointer;background:transparent;
+      transition:all .25s;font-family:inherit;text-decoration:none;display:inline-block;
+    }
+    .nav-btn:hover,.nav-btn.active{background:var(--gold);color:#080808;border-color:var(--gold)}
+
+    /* ── SECTION LABEL ── */
+    .section-wrap{padding:4rem 1.5rem 5rem;max-width:1300px;margin:0 auto}
+    .section-label{
+      text-align:center;margin-bottom:3rem;
+    }
+    .section-label .tag{
+      display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:999px;
+      padding:.35em 1.1em;margin-bottom:.8rem;
+    }
+    .section-label h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:600}
+    .section-label h2 span{color:var(--gold)}
+    .section-label p{color:rgba(255,255,255,.45);font-size:.85rem;margin-top:.5rem}
+    .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto}
+
+    /* ════════════════════════════════
+       OPSI A — Rotating Gold Border Card
+       (Conic gradient + lift hover)
+    ════════════════════════════════ */
+    .opsi-a-grid{
+      display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;
+    }
+    /* outer = animated border wrapper */
+    .tst-a-outer{
+      position:relative;
+      width:300px;
+      border-radius:18px;
+      padding:2px;
+      background:transparent;
+      overflow:hidden;
+      transition:transform .4s cubic-bezier(.175,.885,.32,1.275), box-shadow .4s ease;
+    }
+    /* Rotating conic gradient border */
+    .tst-a-outer::before{
+      content:'';
+      position:absolute;
+      top:-50%;left:-50%;
+      width:200%;height:200%;
+      background:conic-gradient(from 0deg, transparent 0%, var(--gold) 20%, var(--gold-light) 40%, transparent 60%);
+      animation:tst-rotate 4s linear infinite;
+      opacity:0;
+      transition:opacity .4s ease;
+    }
+    @keyframes tst-rotate{ to{transform:rotate(360deg)} }
+    .tst-a-outer:hover::before{opacity:1}
+    .tst-a-outer:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 24px 50px rgba(0,0,0,.7), 0 0 30px rgba(201,168,76,.2);
+    }
+    /* inner card */
+    .tst-a-inner{
+      position:relative;z-index:1;
+      background:linear-gradient(145deg, #1c1c1f, #141416);
+      border-radius:16px;
+      padding:1.6rem;
+      height:100%;
+    }
+    .tst-a-quote{
+      font-size:2rem;color:rgba(201,168,76,.15);line-height:1;margin-bottom:.5rem;
+      transition:color .3s;
+      font-family:'Playfair Display',serif;
+    }
+    .tst-a-outer:hover .tst-a-quote{color:rgba(201,168,76,.35)}
+    .tst-a-stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:.8rem;
+      text-shadow:0 0 8px var(--gold-glow)}
+    .tst-a-text{color:rgba(255,255,255,.65);font-size:.88rem;line-height:1.65;margin-bottom:1.2rem;font-style:italic}
+    .tst-a-sep{height:1px;background:rgba(255,255,255,.07);margin-bottom:1rem}
+    .tst-a-author{display:flex;align-items:center;gap:.8rem}
+    .tst-a-avatar{
+      width:42px;height:42px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:1rem;color:#080808;flex-shrink:0;
+      border:2px solid var(--gold);
+      box-shadow:0 0 10px rgba(201,168,76,.3);
+      transition:transform .3s, box-shadow .3s;
+    }
+    .tst-a-outer:hover .tst-a-avatar{transform:scale(1.1);box-shadow:0 0 18px var(--gold-glow)}
+    .tst-a-name{font-size:.88rem;font-weight:600;color:#f8fafc}
+    .tst-a-detail{font-size:.74rem;color:rgba(255,255,255,.4)}
+
+    /* ════════════════════════════════
+       OPSI B — Glassmorphism Float Card
+       (Blur + shimmer line + floating)
+    ════════════════════════════════ */
+    .opsi-b-grid{
+      display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;
+    }
+    .tst-b-card{
+      width:300px;
+      background:rgba(255,255,255,.04);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:1.6rem;
+      position:relative;overflow:hidden;
+      transition:transform .5s cubic-bezier(.23,1,.32,1), border-color .4s, box-shadow .5s;
+      animation:tst-float 6s ease-in-out infinite;
+    }
+    .tst-b-card:nth-child(2){animation-delay:-2s}
+    .tst-b-card:nth-child(3){animation-delay:-4s}
+    @keyframes tst-float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    /* Shimmer top line */
+    .tst-b-card::before{
+      content:'';
+      position:absolute;top:0;left:-100%;
+      width:100%;height:2px;
+      background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+      animation:tst-shimmer 3s ease-in-out infinite;
+    }
+    .tst-b-card:nth-child(2)::before{animation-delay:-1s}
+    .tst-b-card:nth-child(3)::before{animation-delay:-2s}
+    @keyframes tst-shimmer{
+      0%{left:-100%}100%{left:200%}
+    }
+    .tst-b-card:hover{
+      border-color:rgba(201,168,76,.5);
+      box-shadow:0 0 40px rgba(201,168,76,.12), 0 20px 40px rgba(0,0,0,.5);
+      animation-play-state:paused;
+    }
+    .tst-b-stars{color:var(--gold);font-size:.9rem;letter-spacing:3px;margin-bottom:.8rem}
+    .tst-b-text{color:rgba(255,255,255,.65);font-size:.88rem;line-height:1.65;margin-bottom:1.4rem;font-style:italic}
+    .tst-b-author{display:flex;align-items:center;gap:.8rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.06)}
+    .tst-b-avatar{
+      width:42px;height:42px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:1rem;color:#fff;flex-shrink:0;
+      position:relative;overflow:hidden;
+    }
+    .tst-b-avatar::after{
+      content:'';position:absolute;inset:0;border-radius:50%;
+      border:2px solid transparent;
+      background:linear-gradient(135deg,var(--gold),var(--rose)) border-box;
+      -webkit-mask:linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite:destination-out;
+      mask-composite:exclude;
+    }
+    .tst-b-name{font-size:.88rem;font-weight:600;color:#f8fafc}
+    .tst-b-detail{font-size:.74rem;color:rgba(255,255,255,.4)}
+
+    /* ════════════════════════════════
+       OPSI C — Infinite Marquee Scroll
+       (Auto-scroll + hover-pause + gold glow border)
+       Versi UPGRADE dari yang sudah ada
+    ════════════════════════════════ */
+    .tst-c-wrap{
+      position:relative;overflow:hidden;padding:1.5rem 0;
+      /* fade edges */
+    }
+    .tst-c-wrap::before,.tst-c-wrap::after{
+      content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
+    }
+    .tst-c-wrap::before{left:0;background:linear-gradient(to right,var(--dark-1),transparent)}
+    .tst-c-wrap::after{right:0;background:linear-gradient(to left,var(--dark-1),transparent)}
+
+    .tst-c-track{
+      display:flex;width:max-content;gap:1.5rem;
+      animation:tst-marquee 30s linear infinite;
+    }
+    .tst-c-wrap:hover .tst-c-track{animation-play-state:paused}
+    @keyframes tst-marquee{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    .tst-c-card{
+      width:300px;flex-shrink:0;
+      background:linear-gradient(145deg,#1a1a1e,#131316);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:18px;padding:1.5rem;
+      position:relative;overflow:hidden;
+      transition:border-color .3s, box-shadow .3s;
+      cursor:default;
+    }
+    /* Gold left accent bar */
+    .tst-c-card::before{
+      content:'';
+      position:absolute;top:16px;left:0;bottom:16px;width:3px;
+      background:linear-gradient(180deg, var(--gold), var(--rose));
+      border-radius:0 2px 2px 0;opacity:.7;
+    }
+    .tst-c-card:hover{
+      border-color:rgba(201,168,76,.4);
+      box-shadow:0 0 30px rgba(201,168,76,.1), 0 10px 30px rgba(0,0,0,.5);
+    }
+    /* Sparkle dots */
+    .tst-c-card::after{
+      content:'✦';
+      position:absolute;top:14px;right:14px;
+      font-size:.7rem;color:rgba(201,168,76,.4);
+      animation:tst-sparkle 3s ease-in-out infinite;
+    }
+    @keyframes tst-sparkle{
+      0%,100%{opacity:.4;transform:scale(1)}
+      50%{opacity:1;transform:scale(1.4)}
+    }
+    .tst-c-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;
+      margin-bottom:.8rem;padding-left:1rem}
+    .tst-c-text{
+      color:rgba(255,255,255,.65);font-size:.87rem;line-height:1.65;
+      margin-bottom:1.2rem;font-style:italic;padding-left:1rem;
+    }
+    .tst-c-author{display:flex;align-items:center;gap:.75rem;padding-left:1rem}
+    .tst-c-avatar{
+      width:40px;height:40px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:.9rem;flex-shrink:0;
+    }
+    .tst-c-name{font-size:.87rem;font-weight:600;color:#f8fafc}
+    .tst-c-detail{font-size:.73rem;color:rgba(255,255,255,.4)}
+
+    /* Responsive */
+    @media(max-width:640px){
+      .tst-a-outer,.tst-b-card,.tst-c-card{width:270px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="page-nav">
+  <span>🎞 Preview Animasi Testimoni</span>
+  <a class="nav-btn active" href="#opsi-a">A — Rotating Border</a>
+  <a class="nav-btn" href="#opsi-b">B — Glassmorphism Float</a>
+  <a class="nav-btn" href="#opsi-c">C — Marquee Upgrade</a>
+</nav>
+
+<!-- ══════════════════════════════════
+     OPSI A — Rotating Gold Border
+══════════════════════════════════ -->
+<div id="opsi-a" class="section-wrap">
+  <div class="section-label">
+    <div class="tag">Opsi A</div>
+    <h2>Rotating <span>Gold Border</span></h2>
+    <div class="divider"></div>
+    <p>Hover kartu → border berputar (conic gradient) + kartu naik. Efek luxury ✨</p>
+  </div>
+
+  <div class="opsi-a-grid">
+
+    <div class="tst-a-outer">
+      <div class="tst-a-inner">
+        <div class="tst-a-quote">"</div>
+        <div class="tst-a-stars">★★★★★</div>
+        <p class="tst-a-text">"Prosesnya gampang banget, tinggal kirim data langsung jadi. Desainnya mewah tapi harganya sangat terjangkau. Puas banget sama hasilnya!"</p>
+        <div class="tst-a-sep"></div>
+        <div class="tst-a-author">
+          <div class="tst-a-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8a8b8)">R</div>
+          <div>
+            <div class="tst-a-name">Rina &amp; Dimas</div>
+            <div class="tst-a-detail">Pernikahan, Januari 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tst-a-outer">
+      <div class="tst-a-inner">
+        <div class="tst-a-quote">"</div>
+        <div class="tst-a-stars">★★★★★</div>
+        <p class="tst-a-text">"Fitur RSVP-nya sangat membantu! Jadi tau pasti berapa tamu yang hadir. Countdown timer-nya juga keren, bikin makin excited nunggu hari H!"</p>
+        <div class="tst-a-sep"></div>
+        <div class="tst-a-author">
+          <div class="tst-a-avatar" style="background:linear-gradient(135deg,#7b8fc9,#c9a84c)">F</div>
+          <div>
+            <div class="tst-a-name">Fitri &amp; Arman</div>
+            <div class="tst-a-detail">Pernikahan, Februari 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tst-a-outer">
+      <div class="tst-a-inner">
+        <div class="tst-a-quote">"</div>
+        <div class="tst-a-stars">★★★★★</div>
+        <p class="tst-a-text">"Revisinya cepet dan sabar banget ngikutin request saya yang banyak haha. Hasilnya luar biasa, semua tamu bilang undangannya paling keren!"</p>
+        <div class="tst-a-sep"></div>
+        <div class="tst-a-author">
+          <div class="tst-a-avatar" style="background:linear-gradient(135deg,#e8a8b8,#7bc9a8)">S</div>
+          <div>
+            <div class="tst-a-name">Sari &amp; Bagas</div>
+            <div class="tst-a-detail">Pernikahan, Maret 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     OPSI B — Glassmorphism Float
+══════════════════════════════════ -->
+<div id="opsi-b" class="section-wrap" style="background:radial-gradient(ellipse at center,rgba(201,168,76,.04) 0%,transparent 70%)">
+  <div class="section-label">
+    <div class="tag">Opsi B</div>
+    <h2>Glassmorphism <span>Float</span></h2>
+    <div class="divider"></div>
+    <p>Kartu melayang otomatis (floating animation) + shimmer line bergerak di atas kartu</p>
+  </div>
+
+  <div class="opsi-b-grid">
+
+    <div class="tst-b-card">
+      <div class="tst-b-stars">★★★★★</div>
+      <p class="tst-b-text">"Prosesnya gampang banget, tinggal kirim data langsung jadi. Desainnya mewah tapi harganya sangat terjangkau. Puas banget sama hasilnya!"</p>
+      <div class="tst-b-author">
+        <div class="tst-b-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8a8b8)">R</div>
+        <div>
+          <div class="tst-b-name">Rina &amp; Dimas</div>
+          <div class="tst-b-detail">Pernikahan, Januari 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tst-b-card">
+      <div class="tst-b-stars">★★★★★</div>
+      <p class="tst-b-text">"Fitur RSVP-nya sangat membantu! Jadi tau pasti berapa tamu yang hadir. Countdown timer-nya juga keren, bikin makin excited nunggu hari H!"</p>
+      <div class="tst-b-author">
+        <div class="tst-b-avatar" style="background:linear-gradient(135deg,#7b8fc9,#c9a84c)">F</div>
+        <div>
+          <div class="tst-b-name">Fitri &amp; Arman</div>
+          <div class="tst-b-detail">Pernikahan, Februari 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tst-b-card">
+      <div class="tst-b-stars">★★★★★</div>
+      <p class="tst-b-text">"Revisinya cepet dan sabar banget ngikutin request saya yang banyak haha. Hasilnya luar biasa, semua tamu bilang undangannya paling keren!"</p>
+      <div class="tst-b-author">
+        <div class="tst-b-avatar" style="background:linear-gradient(135deg,#e8a8b8,#7bc9a8)">S</div>
+        <div>
+          <div class="tst-b-name">Sari &amp; Bagas</div>
+          <div class="tst-b-detail">Pernikahan, Maret 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     OPSI C — Marquee Scroll Upgrade
+     (Upgrade dari yang sudah ada di project)
+══════════════════════════════════ -->
+<div id="opsi-c" class="section-wrap">
+  <div class="section-label">
+    <div class="tag">Opsi C — Upgrade Marquee</div>
+    <h2>Infinite Scroll <span>Upgrade</span></h2>
+    <div class="divider"></div>
+    <p>Desain marquee yang sudah ada di-upgrade: left accent bar gold, sparkle ✦, shimmer border on hover, fade edges lebih halus</p>
+  </div>
+
+  <div class="tst-c-wrap">
+    <div class="tst-c-track">
+      <!-- Set 1 -->
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Undangannya cantik banget! Tamu-tamu pada kagum dan banyak yang tanya bikinnya di mana. Pelayanannya juga ramah dan responsif. Highly recommended!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#1a1a1e);color:#fff">A</div>
+          <div><div class="tst-c-name">Ayu &amp; Reza</div><div class="tst-c-detail">Pernikahan, Desember 2025</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Prosesnya gampang banget, tinggal kirim data langsung jadi. Desainnya mewah tapi harganya sangat terjangkau. Puas banget sama hasilnya!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8a8b8);color:#080808">R</div>
+          <div><div class="tst-c-name">Rina &amp; Dimas</div><div class="tst-c-detail">Pernikahan, Januari 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Fitur RSVP-nya sangat membantu! Jadi tau pasti berapa tamu yang hadir. Countdown timer-nya juga keren, bikin makin excited nunggu hari H!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#7b8fc9,#c9a84c);color:#fff">F</div>
+          <div><div class="tst-c-name">Fitri &amp; Arman</div><div class="tst-c-detail">Pernikahan, Februari 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Revisinya cepet dan sabar banget ngikutin request saya yang banyak haha. Hasilnya luar biasa, semua tamu bilang undangannya paling keren!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#e8a8b8,#7bc9a8);color:#080808">S</div>
+          <div><div class="tst-c-name">Sari &amp; Bagas</div><div class="tst-c-detail">Pernikahan, Maret 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Musiknya pas banget sama tema undangan kami yang romantis. Banyak tamu yang terharu waktu buka undangannya. Terima kasih Print Memorie's!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#a87bc9,#c9a84c);color:#fff">N</div>
+          <div><div class="tst-c-name">Nadya &amp; Farhan</div><div class="tst-c-detail">Pernikahan, April 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Lebih hemat dan praktis dari undangan cetak biasa. Bisa dibagikan lewat WA dengan mudah. Link-nya masih aktif sampai sekarang, seneng banget!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#7b8fc9);color:#080808">D</div>
+          <div><div class="tst-c-name">Dewi &amp; Eko</div><div class="tst-c-detail">Pernikahan, Mei 2026</div></div>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Undangannya cantik banget! Tamu-tamu pada kagum dan banyak yang tanya bikinnya di mana. Pelayanannya juga ramah dan responsif. Highly recommended!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#1a1a1e);color:#fff">A</div>
+          <div><div class="tst-c-name">Ayu &amp; Reza</div><div class="tst-c-detail">Pernikahan, Desember 2025</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Prosesnya gampang banget, tinggal kirim data langsung jadi. Desainnya mewah tapi harganya sangat terjangkau. Puas banget sama hasilnya!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8a8b8);color:#080808">R</div>
+          <div><div class="tst-c-name">Rina &amp; Dimas</div><div class="tst-c-detail">Pernikahan, Januari 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Fitur RSVP-nya sangat membantu! Jadi tau pasti berapa tamu yang hadir. Countdown timer-nya juga keren, bikin makin excited nunggu hari H!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#7b8fc9,#c9a84c);color:#fff">F</div>
+          <div><div class="tst-c-name">Fitri &amp; Arman</div><div class="tst-c-detail">Pernikahan, Februari 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Revisinya cepet dan sabar banget ngikutin request saya yang banyak haha. Hasilnya luar biasa, semua tamu bilang undangannya paling keren!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#e8a8b8,#7bc9a8);color:#080808">S</div>
+          <div><div class="tst-c-name">Sari &amp; Bagas</div><div class="tst-c-detail">Pernikahan, Maret 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Musiknya pas banget sama tema undangan kami yang romantis. Banyak tamu yang terharu waktu buka undangannya. Terima kasih Print Memorie's!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#a87bc9,#c9a84c);color:#fff">N</div>
+          <div><div class="tst-c-name">Nadya &amp; Farhan</div><div class="tst-c-detail">Pernikahan, April 2026</div></div>
+        </div>
+      </div>
+      <div class="tst-c-card" aria-hidden="true">
+        <div class="tst-c-stars">★★★★★</div>
+        <p class="tst-c-text">"Lebih hemat dan praktis dari undangan cetak biasa. Bisa dibagikan lewat WA dengan mudah. Link-nya masih aktif sampai sekarang, seneng banget!"</p>
+        <div class="tst-c-author">
+          <div class="tst-c-avatar" style="background:linear-gradient(135deg,#c9a84c,#7b8fc9);color:#080808">D</div>
+          <div><div class="tst-c-name">Dewi &amp; Eko</div><div class="tst-c-detail">Pernikahan, Mei 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:rgba(255,255,255,.3);font-size:.78rem;margin-top:1.5rem">
+    ☝️ Hover untuk pause scroll
+  </p>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding:2rem;color:rgba(255,255,255,.2);font-size:.75rem;border-top:1px solid rgba(255,255,255,.05)">
+  Preview animasi testimoni — belum diterapkan ke <code style="color:var(--gold)">index.html</code><br/>
+  Balas dengan <strong style="color:#fff">A</strong>, <strong style="color:#fff">B</strong>, atau <strong style="color:#fff">C</strong> untuk diterapkan
+</div>
+
+</body>
+</html>
+

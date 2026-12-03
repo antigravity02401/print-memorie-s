@@ -1,0 +1,72 @@
+======================================================================
+LAPORAN BUKTI PENETRATION TESTING P12 — BROKEN ACCESS CONTROL
+Target: https://nyamankost.ours.web.id
+Mahasiswa: M. Arifin Ilham | NIM: 6404240008
+======================================================================
+
+BAGIAN A — AUTENTIKASI & MANAJEMEN SESI
+----------------------------------------
+
+[A1-A2 Uji 1] ATRIBUT COOKIE SESI:
+  Cookie: XSRF-TOKEN
+    HttpOnly : False (RENTAN)
+    Secure   : True (AMAN)
+    SameSite : Lax (AMAN)
+  Cookie: nyamankost-session
+    HttpOnly : True (AMAN)
+    Secure   : True (AMAN)
+    SameSite : Lax (AMAN)
+
+[A2 Uji 2] SESSION FIXATION:
+  Status: AMAN
+  Detail: ID sesi BERUBAH setelah login (before≠after)
+
+[A2 Uji 5] RATE LIMITING LOGIN:
+  Status: AMAN - CAPTCHA muncul setelah 1 percobaan
+
+
+BAGIAN B — PARAMETER TAMPERING & IDOR
+----------------------------------------
+
+[B2 Uji 4] FORCED BROWSING:
+  /admin                         → 404 | AMAN - Dialihkan/Ditolak
+  /admin/dashboard               → 200 | AMAN - Dialihkan/Ditolak
+  /admin/users                   → 200 | AMAN - Dialihkan/Ditolak
+  /admin/kost                    → 404 | AMAN - Dialihkan/Ditolak
+  /admin/booking                 → 404 | AMAN - Dialihkan/Ditolak
+  /manage                        → 404 | AMAN - Dialihkan/Ditolak
+  /dashboard-admin               → 404 | AMAN - Dialihkan/Ditolak
+  /administrator                 → 404 | AMAN - Dialihkan/Ditolak
+  /cms                           → 404 | AMAN - Dialihkan/Ditolak
+  /backoffice                    → 404 | AMAN - Dialihkan/Ditolak
+  /panel                         → 404 | AMAN - Dialihkan/Ditolak
+  /cpanel                        → 200 | RENTAN - Terbuka!
+  /kontrolpanel                  → 404 | AMAN - Dialihkan/Ditolak
+
+
+DAftar Screenshot yang Dikumpulkan:
+----------------------------------------
+  A2_login_filled.png
+  A2_rate_limiting_attempt01.png
+  A2_session_fixation_after_login.png
+  A2_session_fixation_before_login.png
+  B1_homepage.png
+  B1_login_page.png
+  B1_register_filled.png
+  B1_register_page.png
+  B1_register_result.png
+  B2_forced_browsing_admin-booking.png
+  B2_forced_browsing_admin-dashboard.png
+  B2_forced_browsing_admin-kost.png
+  B2_forced_browsing_admin-users.png
+  B2_forced_browsing_admin.png
+  B2_forced_browsing_administrator.png
+  B2_forced_browsing_backoffice.png
+  B2_forced_browsing_cms.png
+  B2_forced_browsing_cpanel.png
+  B2_forced_browsing_dashboard-admin.png
+  B2_forced_browsing_kontrolpanel.png
+  B2_forced_browsing_manage.png
+  B2_forced_browsing_panel.png
+  Screenshot 2026-11-20 155747.png
+  Screenshot 2026-11-20 160022.png

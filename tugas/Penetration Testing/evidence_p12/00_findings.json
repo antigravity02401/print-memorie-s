@@ -1,0 +1,109 @@
+{
+  "rate_limiting": "AMAN - CAPTCHA muncul setelah 1 percobaan",
+  "session_fixation": {
+    "status": "AMAN",
+    "detail": "ID sesi BERUBAH setelah login (before≠after)"
+  },
+  "cookie_attributes": {
+    "name": "XSRF-TOKEN",
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax",
+    "rentan_httponly": true,
+    "rentan_secure": false,
+    "rentan_samesite": false
+  },
+  "forced_browsing": [
+    {
+      "endpoint": "/admin",
+      "final_url": "https://nyamankost.ours.web.id/admin",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/admin/dashboard",
+      "final_url": "https://nyamankost.ours.web.id/login",
+      "status_code": 200,
+      "title": "Login - NyamanKost",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/admin/users",
+      "final_url": "https://nyamankost.ours.web.id/login",
+      "status_code": 200,
+      "title": "Login - NyamanKost",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/admin/kost",
+      "final_url": "https://nyamankost.ours.web.id/admin/kost",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/admin/booking",
+      "final_url": "https://nyamankost.ours.web.id/admin/booking",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/manage",
+      "final_url": "https://nyamankost.ours.web.id/manage",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/dashboard-admin",
+      "final_url": "https://nyamankost.ours.web.id/dashboard-admin",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/administrator",
+      "final_url": "https://nyamankost.ours.web.id/administrator",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/cms",
+      "final_url": "https://nyamankost.ours.web.id/cms",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/backoffice",
+      "final_url": "https://nyamankost.ours.web.id/backoffice",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/panel",
+      "final_url": "https://nyamankost.ours.web.id/panel",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    },
+    {
+      "endpoint": "/cpanel",
+      "final_url": "https://nyamankost.ours.web.id:2083/",
+      "status_code": 200,
+      "title": "cPanel Login",
+      "verdict": "RENTAN - Terbuka!"
+    },
+    {
+      "endpoint": "/kontrolpanel",
+      "final_url": "https://nyamankost.ours.web.id/kontrolpanel",
+      "status_code": 404,
+      "title": "Not Found",
+      "verdict": "AMAN - Dialihkan/Ditolak"
+    }
+  ]
+}

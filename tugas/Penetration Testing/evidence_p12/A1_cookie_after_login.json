@@ -1,0 +1,32 @@
+[
+  {
+    "name": "_GRECAPTCHA",
+    "value": "09AKhCRwiwuUWbQmtVss_rsICVy2vx_vLb5CPJ75OlzEqV9Y5bN0k26Gk-nH0NfAwajTwwJos08NpHtMHLDc2akUs",
+    "domain": "www.google.com",
+    "path": "/recaptcha",
+    "expires": 1810717923.751684,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  },
+  {
+    "name": "XSRF-TOKEN",
+    "value": "eyJpdiI6IjJuNUlNWDFYUDNMK1ZoZHFVYm5wanc9PSIsInZhbHVlIjoiQUt2RFZ1U0dIbjY3dkdEU05Rd0FWR2JjWmFYemkzUGlscG1YUExyRnZqUG5JbVJSMFdoTFAyQnRLTm1vTExKUVBEdklpenNaMW5vbVFpVnlvNWhNWk9qUElwVGZWNVV5ZGJYWnJNWFlaakNObyt6WjBlQURoNnJ3RmhSbG04alYiLCJtYWMiOiJmNTJkZDJiMWU5MDFjNTk4YWQyZDRlN2Y1ZGExYjdmZWNiMTAzZTAwNmViMGE2OWM1NDM3MmYzNzg0MjRkN2I2IiwidGFnIjoiIn0%3D",
+    "domain": "nyamankost.ours.web.id",
+    "path": "/",
+    "expires": 1795173123.65454,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "nyamankost-session",
+    "value": "eyJpdiI6IjAwWCtYYnpFTWdnNkpzZWZzMzRTa1E9PSIsInZhbHVlIjoiUUlSOVdlaWV5aGFMcFlwU0pPRC9JUVJkVSthYmtodVJ3ZTdhajQwcDBCNXBYa25ibmp2SndQbFJzUnNWanNIQ0RuZHF0UXFiRGl0VGZMSTFWOTVncm1vQWNsZDJnVFFXcUJDNkFGckljcGNyV3JrdGk0TTlHbmlkWGJCaDFtY2IiLCJtYWMiOiJmMmNmZTlmNzI4YWJhMDY3MTEyYjdlOTI1YmUzZjA3NjFlOWFmNWZjYjBhNjFiODMzNzRhYjdiZWUwMDYwMzZkIiwidGFnIjoiIn0%3D",
+    "domain": "nyamankost.ours.web.id",
+    "path": "/",
+    "expires": 1795173123.655114,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  }
+]

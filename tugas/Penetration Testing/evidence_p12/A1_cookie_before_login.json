@@ -1,0 +1,22 @@
+[
+  {
+    "name": "XSRF-TOKEN",
+    "value": "eyJpdiI6InB5WnY2MTArQjhMYk51K2tMTFBwNVE9PSIsInZhbHVlIjoibHlJVyszMzVxUFVXV0dwNndUTEJ2MDdYNnBuRnJLcnB6MUUxdGhaTXljb2d6bk15cWRqcEtNOHZNRmVCVDhkZFlieTJhTzFjYVdRWEdHVHNiQXNIQ3cvOFY4L2c4bHhVNXVOZk1FYk1OSmNHRlFYT3l4bG9ZWWpPTHplWTdBY1oiLCJtYWMiOiIyNTA0MDZkM2ZkMjkxODc1ZWM3OWI4MGUxNGIxNjc2OWYxY2FiYTU5Y2JiYWRkNmYwMGM2ZjQwNmU4ODJkNjcyIiwidGFnIjoiIn0%3D",
+    "domain": "nyamankost.ours.web.id",
+    "path": "/",
+    "expires": 1795173104.317636,
+    "httpOnly": false,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  {
+    "name": "nyamankost-session",
+    "value": "eyJpdiI6IkNJcnNCQlBhRzlURWNrQUVocEg5c2c9PSIsInZhbHVlIjoiZGZBeERURWsvQlpwcHZ2NkZOellZVEw0U2lBR1hkZjB4VXc1K042YWdNWWhxWXprL3pzOEVtZDlTYkFyZEJsQkdLUXBqdWNvQSt1SmFodnNKS05sSmNzT1Fid1A3SE8zWGVFd3BMNEUvL0RzaDdtcytnQnc5eFVZU3V3RC82N1MiLCJtYWMiOiI3OWZkOGU3ODRjODczNTEwNjhiOTlmZDdjYjc1MDEyMjc3NDY2Yjg4ZTA5YmQ1YjM1YTYwNGNiNmQ5YWRlNmQxIiwidGFnIjoiIn0%3D",
+    "domain": "nyamankost.ours.web.id",
+    "path": "/",
+    "expires": 1795173104.318029,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  }
+]
